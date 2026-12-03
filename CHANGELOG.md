@@ -3,6 +3,14 @@
 All notable firmware changes are documented here. Versions follow Semantic
 Versioning while the project remains experimental.
 
+## 0.4.10 - Automatic refresh
+
+Dashboard and All values check for new accepted packets every three seconds while visible and refresh at least once per minute while connected. The values list preserves its expanded state.
+
+## 0.4.9 - Filtered packet signal in the top bar
+
+The shared header shows the count and rolling mean RSSI of accepted packets. The dashboard RF packet card has been removed. The diagnostics API exposes the same count, sample size and mean in `packet_signal`.
+
 ## 0.4.8 - Display RF identity in the web interface
 
 The page header shows filter status and the selected or detected display identity. Setup suggests a value when the receiver has identified one display. The optional filter follows both directions of the selected link. The dashboard lists observed source IDs and packet counts.

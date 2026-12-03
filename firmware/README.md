@@ -5,7 +5,7 @@ board with the same CC1101 wiring used by `multical21-reader-firmware`.
 
 ## Firmware versions
 
-The current version is **0.4.8**. It supports directed register replies, automatic display identity suggestions, local HTTP and authenticated OTA. Replace `PORT` in the USB example with the serial port from `pio device list`.
+The current version is **0.4.10**. It supports directed register replies, automatic display identity suggestions, local HTTP and authenticated OTA. Replace `PORT` in the USB example with the serial port from `pio device list`.
 
 Earlier milestones
 
@@ -29,6 +29,10 @@ The running version is visible on the hardware page and in
   device EEPROM and are not present in the repository or binary defaults.
 
 ## Wiring
+
+![D1 mini and CC1101 signal connections](../docs/images/d1-mini-cc1101-wiring.svg)
+
+The drawing follows the component side of the [LaskaKit 868 MHz module](https://www.laskakit.cz/en/cc1101-bezdratovy-modul-868mhz-s-antenou/). With the antenna pads on the right, the left edge reads VCC, GND, MOSI, SCLK, MISO, GDO2, GDO0, CSn from top to bottom. The right edge reads GND, ANT, GND.
 
 | CC1101 | ESP8266 D1 mini |
 | --- | --- |

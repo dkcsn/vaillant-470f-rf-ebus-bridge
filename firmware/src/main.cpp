@@ -19,13 +19,14 @@
 #include <integration_fields.h>
 #include "weather_block.h"
 #include "register_reply.h"
-#include "display_identity.h"
+#include "packet_signal.h"
 
 namespace {
 
 calorbridge::RegisterLookup registerLookup;
 calorbridge::DisplayIdentity detectedDisplay;
-constexpr char kFirmwareVersion[] = "0.4.8";
+calorbridge::PacketSignal packetSignal;
+constexpr char kFirmwareVersion[] = "0.4.10";
 constexpr char kVerifiedBaselineVersion[] = "0.1.0";
 constexpr uint32_t kConfigMagic = 0x43423437;  // CB47
 constexpr size_t kEepromSize = 1024;
@@ -719,14 +720,18 @@ void applyRegisterValue(uint8_t reg, uint8_t offset, const uint8_t* data, uint8_
     setTextState(index, data, dataLength, quality);
 }
 
-void decodePayload(const uint8_t* payload, uint8_t length, uint32_t receivedMs) {
+void decodePayload(const RadioPacket& packet) {
+  const uint8_t* payload = packet.data;
+  const uint8_t length = packet.length;
+  const uint32_t receivedMs = packet.receivedMillis;
   if (length < 10 || payload[0] != 0xB5 || payload[6] != 0xB5) return;
   const uint8_t* identity = payload + 1;
   const uint8_t* body = payload + 7;
   const uint8_t bodyLength = length - 7;
   observeIdentity(identity);
   detectedDisplay.observe(identity, payload[5], body, bodyLength);
-  if (config.identityFilterEnabled && !calorbridge::identityMatches(config.identity, identity, payload[5])) {
+  if (!packetSignal.accept(config.identityFilterEnabled, config.identity, identity, payload[5],
+                           rssiToDbm(packet.rawRssi))) {
     ++radioStats.filtered;
     return;
   }
@@ -892,22 +897,65 @@ void processQueuedPacket() {
                 kFirmwareVersion, static_cast<unsigned long>(packet.receivedMillis),
                 rssiToDbm(packet.rawRssi), packet.lqi, packet.frequencyEstimate,
                 hexBytes(packet.data, packet.length).c_str());
-  decodePayload(packet.data, packet.length, packet.receivedMillis);
+  decodePayload(packet);
 }
 
 String pageHeader(const char* title) {
   String out = F("<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>");
   out.reserve(4096);
-  out += "<title>" + String(title) + "</title><style>body{margin:0;background:#f2f5f8;color:#17324d;font:15px system-ui}header{background:#063b67;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}nav a{color:white;margin-left:18px;text-decoration:none}.wrap{max-width:1100px;margin:24px auto;padding:0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:white;border-radius:12px;padding:18px;box-shadow:0 2px 10px #1232}.value{font-size:30px;font-weight:700;color:#0878be}.pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#d9edf8;margin:3px}.ok{background:#d9f4e3}.warn{background:#ffe9b8}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid #dfe7ed}input,select{width:100%;box-sizing:border-box;padding:9px;margin:5px 0 12px;border:1px solid #aac;border-radius:6px;background:white}label{font-weight:600}button{background:#0878be;color:white;border:0;border-radius:7px;padding:10px 18px;margin:4px 0 12px}code{word-break:break-all}.muted{color:#60788c}</style></head><body><header><b>CalorBridge 470f</b><nav><a href='/'>Dashboard</a><a href='/values'>All values</a><a href='/setup'>Setup</a><a href='/hardware'>Hardware</a></nav></header><main class='wrap'>";
+  out += "<title>" + String(title) + "</title><style>body{margin:0;background:#f2f5f8;color:#17324d;font:15px system-ui}header{background:#063b67;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:8px 18px;flex-wrap:wrap}header nav{display:flex;flex-wrap:wrap;gap:6px 16px}nav a{color:white;text-decoration:none}.wrap{max-width:1100px;margin:24px auto;padding:0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:white;border-radius:12px;padding:18px;box-shadow:0 2px 10px #1232}.value{font-size:30px;font-weight:700;color:#0878be}.pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#d9edf8;margin:3px}.ok{background:#d9f4e3}.warn{background:#ffe9b8}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid #dfe7ed}input,select{width:100%;box-sizing:border-box;padding:9px;margin:5px 0 12px;border:1px solid #aac;border-radius:6px;background:white}label{font-weight:600}button{background:#0878be;color:white;border:0;border-radius:7px;padding:10px 18px;margin:4px 0 12px}code{word-break:break-all}.muted{color:#60788c}</style></head><body><header><b>CalorBridge 470f</b><nav><a href='/'>Dashboard</a><a href='/values'>All values</a><a href='/setup'>Setup</a><a href='/hardware'>Hardware</a></nav></header><main class='wrap'>";
   out.replace("CalorBridge 470f</b>", "CalorBridge 470f v" + String(kFirmwareVersion) + "</b>");
-  out.replace("</b><nav>", "</b><a href='/setup#rf-filter' style='color:white'>" + filterStatus() + "</a><nav>");
+  String signal = String(packetSignal.count) + (packetSignal.count == 1 ? " packet" : " packets");
+  signal += " &middot; Avg RSSI ";
+  signal += packetSignal.samples ? String(packetSignal.averageDbm()) + " dBm" : String("&mdash;");
+  out.replace("</b><nav>", "</b><a href='/setup#rf-filter' style='color:white'>" + filterStatus() +
+              "</a><span title='Mean of up to 8 CRC-valid Vaillant packets accepted by the current filter'>" + signal + "</span><nav>");
   return out;
 }
 
 String pageFooter() { return F("</main></body></html>"); }
 
+// Keep the current view visible through transient Wi-Fi failures.
+String livePageFooter() {
+  return F(R"HTML(</main><script>
+let lastRender = performance.now();
+async function refreshView() {
+  try {
+    if (document.hidden) return;
+    const main = document.querySelector('main');
+    if (performance.now() - lastRender < 60000) {
+      const status = await fetch('/api/v1/rf-count', {cache:'no-store'});
+      if (!status.ok || (await status.text()) === main.dataset.packets) return;
+    }
+    const response = await fetch(location.pathname, {cache:'no-store'});
+    if (!response.ok) return;
+    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const next = page.querySelector('main[data-packets]');
+    if (!next || !page.querySelector('header')) return;
+    if (main.querySelector('details[open]') && next.querySelector('details'))
+      next.querySelector('details').open = true;
+    document.querySelector('header').replaceWith(page.querySelector('header'));
+    main.replaceWith(next);
+    lastRender = performance.now();
+  } catch {
+    // The next check retries with the last successful view still on screen.
+  } finally {
+    setTimeout(refreshView, 3000);
+  }
+}
+setTimeout(refreshView, 3000);
+</script></body></html>)HTML");
+}
+
+String livePageHeader(const char* title) {
+  String out = pageHeader(title);
+  out.replace("<main class='wrap'>", "<main class='wrap' data-packets='" +
+              String(packetSignal.count) + "'>");
+  return out;
+}
+
 void handleRoot() {
-  String out = pageHeader("CalorBridge 470f");
+  String out = livePageHeader("CalorBridge 470f");
   out += "<p><span class='pill ";
   out += radioStats.present ? "ok'>RF receiver" : "warn'>RF unavailable";
   out += "</span><span class='pill ";
@@ -938,7 +986,7 @@ void handleRoot() {
   if (replyTemp >= 0 && states[replyTemp].available)
     out += "<p>B5 16/0C reply candidate: " + String(states[replyTemp].number, 2) +
            " &deg;C &middot; " + String((now - states[replyTemp].updatedMillis)/1000) + " s ago</p>";
-  out += "</section><script>setTimeout(()=>location.reload(),30000)</script>";
+  out += "</section>";
   const int clockTime=findFieldByKey("rf_clock_time"), clockDate=findFieldByKey("rf_clock_date");
   out += "<section class='card'><h3>Last radio timestamp</h3>";
   if (clockTime >= 0 && clockDate >= 0 && states[clockTime].available)
@@ -947,19 +995,18 @@ void handleRoot() {
   out += "</section>";
   out += "<section class='card'><h3>Compact 16/05 candidate</h3><div class='value'>" + String(compact1605 >= 0 && states[compact1605].available ? String(states[compact1605].number, 0) : "Not observed") + "</div><p>Raw diagnostic value; not a temperature.</p></section>";
   out += "<section class='card'><h3>Compact 16/09 candidate</h3><div class='value'>" + String(compact1609 >= 0 && states[compact1609].available ? String(states[compact1609].number, 0) : "Not observed") + "</div><p>Raw diagnostic value; not a setpoint.</p></section>";
-  out += "<section class='card'><h3>RF packets</h3><div class='value'>" + String(radioStats.crcValid) + "</div><p>RSSI " + String(radioStats.rssiDbm) + " dBm</p></section>";
   out += "<section class='card'><h3>B5 16 groups</h3><div class='value'>" + String(b516GroupCount) + "</div><p>Every selector is retained, including unknown 02/05/09 groups.</p></section>";
   out += "<section class='card'><h3>Observed RF sources</h3>";
   for (uint8_t i = 0; i < observedIdentityCount; ++i)
     out += "<p><code>" + hexBytes(observedIdentities[i], 4) + "</code> &middot; " + String(observedCounts[i]) + " packets</p>";
   if (!observedIdentityCount) out += "<p>Waiting for a packet.</p>";
   out += "</section></div>";
-  out += pageFooter(); server.send(200, "text/html", out);
+  out += livePageFooter(); server.send(200, "text/html", out);
 }
 
 void handleValues() {
   if (!server.chunkedResponseModeStart(200,"text/html")) { server.send(505); return; }
-  String out = pageHeader("All values");
+  String out = livePageHeader("All values");
   unsigned visible = 0, populated = 0;
   for (size_t i = 0; i < calorbridge::kFieldDefinitionCount; ++i) {
     if (calorbridge::kFieldDefinitions[i].flags & calorbridge::kSensitive) continue;
@@ -992,7 +1039,7 @@ void handleValues() {
     out += "<td><code>" + hexBytes(group.data, group.dataLength) + "</code></td><td>" + String(b516Semantic(group.selector)) + "</td>";
     out += "<td>" + String(group.count) + " / " + String(group.changeCount) + "</td></tr>";
   }
-  out += "</table></section>" + pageFooter(); server.sendContent(out); server.chunkedResponseFinalize();
+  out += "</table></section>" + livePageFooter(); server.sendContent(out); server.chunkedResponseFinalize();
 }
 
 void handleSetup() {
@@ -1106,6 +1153,9 @@ void sendDiagnostics() {
   String out = "{\"firmware_version\":\"" + String(kFirmwareVersion) + "\",\"verified_baseline\":\"" + String(kVerifiedBaselineVersion) + "\",\"mode\":\"read_only\",\"radio_present\":" + String(radioStats.present ? "true" : "false");
   out += ",\"cc1101_partnum\":" + String(radioStats.partnum) + ",\"cc1101_version\":" + String(radioStats.version);
   out += ",\"marcstate\":" + String(radioStats.marcState) + ",\"rssi_dbm\":" + String(radioStats.rssiDbm);
+  out += ",\"packet_signal\":{\"packet_count\":" + String(packetSignal.count) +
+         ",\"samples\":" + String(packetSignal.samples) + ",\"average_dbm\":" +
+         (packetSignal.samples ? String(packetSignal.averageDbm()) : String("null")) + "}";
   out += ",\"peak_rssi_dbm\":" + String(radioStats.peakRssiDbm) + ",\"rssi_samples\":" + String(radioStats.rssiSamples);
   out += ",\"packet_interrupts\":" + String(radioStats.packetInterrupts);
   out += ",\"frequency_estimate\":" + String(radioStats.frequencyEstimate);
@@ -1248,6 +1298,7 @@ void beginWeb() {
   server.on("/wifiscan.json", handleWifiScanJson);
   server.on("/api/v1/state", [](){ sendStateJson(false); });
   server.on("/api/v1/fields", sendFieldsJson); server.on("/data.json", [](){ sendStateJson(true); });
+  server.on("/api/v1/rf-count", HTTP_GET, [](){ server.send(200, "text/plain", String(packetSignal.count)); });
   server.on("/diagnostics.json", sendDiagnostics);
   server.on("/api/v1/rf-packets", sendPacketHistory);
   server.on("/api/v1/rf-families", sendPacketFamilies);

@@ -2,7 +2,7 @@
 
 Unofficial community project for passive monitoring of the Vaillant calorMATIC 470f. A CC1101 radio and ESP8266 decode thermostat traffic locally and expose observations through a web dashboard, HTTP and MQTT. The project includes Home Assistant discovery templates, a Fibaro HC3 polling contract and a separate wired eBUS prototype. CalorBridge is independent of Vaillant.
 
-Firmware **0.4.8** runs on the ESP8266 D1 mini and CC1101. On a tested 470f startup the receiver decoded 13 register values live. The web interface shows the detected display identity and filter status. The ESP32-C3 carrier and the wired eBUS input are separate development targets.
+Firmware **0.4.10** runs on the ESP8266 D1 mini and CC1101. On a tested 470f startup the receiver decoded 13 register values live. The web interface shows the detected display identity and filter status. The ESP32-C3 carrier and the wired eBUS input are separate development targets.
 
 ## Dashboard and setup
 
@@ -27,6 +27,8 @@ The first live firmware target is an ESP8266EX with 4 MB flash and a CC1101
 868 MHz module. It reuses the proven ESP8266 pin profile from the
 `multical21-reader-firmware` project while replacing the wireless M-Bus decoder
 with the passively observed calorMATIC 470f transport.
+
+![D1 mini and CC1101 wiring](docs/images/d1-mini-cc1101-wiring.svg)
 
 The planned production target remains an ESP32-C3 carrier with two independent
 passive inputs:

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc">
+<title id="title">D1 mini to LaskaKit CC1101 · 868 MHz</title>
+<desc id="desc">The radio is shown component side up with its antenna pads on the right. From the top down, the left pads are VCC, GND, MOSI, SCLK, MISO, GDO2, GDO0 and CSn. GDO2 is unused.</desc>
+<rect width="1000" height="650" rx="22" fill="#edf3f4"/>
+<g font-family="Inter, Helvetica, Arial, sans-serif" fill="#12353e">
+<text x="48" y="49" font-weight="bold" font-size="16" letter-spacing="2">CALORBRIDGE 470f</text>
+<text x="46" y="102" font-weight="bold" font-size="40">D1 mini to LaskaKit CC1101</text>
+<text x="48" y="139" font-size="19">Passive 868 MHz receiver · component-side view of the radio module</text>
+<rect x="48" y="182" width="247" height="399" rx="17" fill="#fff" stroke="#bfd3d7"/>
+<text x="70" y="219" font-size="24" font-weight="bold">ESP8266 D1 mini</text>
+<text x="70" y="245" font-size="16">USB power · pin labels</text>
+<text x="567" y="222" font-size="22" font-weight="bold">CC1101</text>
+<rect x="566" y="252" width="309" height="322" rx="7" fill="#105746" stroke="#093e38" stroke-width="2"/>
+<rect x="696" y="362" width="67" height="67" rx="5" fill="#1e322f" stroke="#b3cdc0"/>
+<circle cx="707" cy="374" r="3" fill="#dbe9df"/>
+<text x="729" y="401" fill="#dbe9df" text-anchor="middle" font-size="13">CC1101</text>
+<rect x="701" y="501" width="60" height="40" rx="6" fill="#b9c9b9" stroke="#e8eedf"/>
+<text x="731" y="526" fill="#314e46" text-anchor="middle" font-size="12">26 MHz</text>
+<g id="pad-vcc">
+<path d="M295 278H566" stroke="#ae4c15" stroke-width="3"/><circle cx="295" cy="278" r="5" fill="white" stroke="#ae4c15" stroke-width="3"/><text x="70" y="284" font-size="18" font-weight="600">3V3</text>
+<path d="M539 273 L547 278 L539 283" fill="none" stroke="#ae4c15" stroke-width="3"/>
+<rect x="337" y="265" width="183" height="26" fill="#edf3f4"/><text x="430" y="283" text-anchor="middle" font-size="16" fill="#ae4c15">3.3 V supply</text><circle cx="570" cy="278" r="7" fill="#f3ce8b" stroke="#77593e"/><text x="592" y="284" fill="#f8f6df" font-size="18" font-weight="bold">VCC</text></g>
+<g id="pad-gnd">
+<path d="M295 316H566" stroke="#50616b" stroke-width="3"/><circle cx="295" cy="316" r="5" fill="white" stroke="#50616b" stroke-width="3"/><text x="70" y="322" font-size="18" font-weight="600">GND</text>
+<rect x="337" y="303" width="183" height="26" fill="#edf3f4"/><text x="430" y="321" text-anchor="middle" font-size="16" fill="#50616b">Common ground</text><circle cx="570" cy="316" r="7" fill="#f3ce8b" stroke="#77593e"/><text x="592" y="322" fill="#f8f6df" font-size="18" font-weight="bold">GND</text></g>
+<g id="pad-mosi">
+<path d="M295 354H566" stroke="#176c84" stroke-width="3"/><circle cx="295" cy="354" r="5" fill="white" stroke="#176c84" stroke-width="3"/><text x="70" y="360" font-size="18" font-weight="600">D7  /  GPIO13</text>
+<path d="M539 349 L547 354 L539 359" fill="none" stroke="#176c84" stroke-width="3"/>
+<rect x="337" y="341" width="183" height="26" fill="#edf3f4"/><text x="430" y="359" text-anchor="middle" font-size="16" fill="#176c84">Controller data out</text><circle cx="570" cy="354" r="7" fill="#f3ce8b" stroke="#77593e"/><text x="592" y="360" fill="#f8f6df" font-size="18" font-weight="bold">MOSI</text></g>
+<g id="pad-sclk">
+<path d="M295 392H566" stroke="#176c84" stroke-width="3"/><circle cx="295" cy="392" r="5" fill="white" stroke="#176c84" stroke-width="3"/><text x="70" y="398" font-size="18" font-weight="600">D5  /  GPIO14</text>
+<path d="M539 387 L547 392 L539 397" fill="none" stroke="#176c84" stroke-width="3"/>
+<rect x="337" y="379" width="183" height="26" fill="#edf3f4"/><text x="430" y="397" text-anchor="middle" font-size="16" fill="#176c84">SPI clock</text><circle cx="570" cy="392" r="7" fill="#f3ce8b" stroke="#77593e"/><text x="592" y="398" fill="#f8f6df" font-size="18" font-weight="bold">SCLK</text></g>
+<g id="pad-miso">
+<path d="M295 430H566" stroke="#176c84" stroke-width="3"/><circle cx="295" cy="430" r="5" fill="white" stroke="#176c84" stroke-width="3"/><text x="70" y="436" font-size="18" font-weight="600">D6  /  GPIO12</text>
+<path d="M319 425 L311 430 L319 435" fill="none" stroke="#176c84" stroke-width="3"/>
+<rect x="337" y="417" width="183" height="26" fill="#edf3f4"/><text x="430" y="435" text-anchor="middle" font-size="16" fill="#176c84">Radio data out</text><circle cx="570" cy="430" r="7" fill="#f3ce8b" stroke="#77593e"/><text x="592" y="436" fill="#f8f6df" font-size="18" font-weight="bold">MISO</text></g>
+<g id="pad-gdo2">
+<rect x="337" y="455" width="183" height="26" fill="#edf3f4"/><text x="430" y="473" text-anchor="middle" font-size="16" fill="#586967">Leave open</text><circle cx="570" cy="468" r="7" fill="#f3ce8b" stroke="#77593e"/><text x="592" y="474" fill="#f8f6df" font-size="18" font-weight="bold">GDO2</text></g>
+<g id="pad-gdo0">
+<path d="M295 506H566" stroke="#794398" stroke-width="3"/><circle cx="295" cy="506" r="5" fill="white" stroke="#794398" stroke-width="3"/><text x="70" y="512" font-size="18" font-weight="600">D2  /  GPIO4</text>
+<path d="M319 501 L311 506 L319 511" fill="none" stroke="#794398" stroke-width="3"/>
+<rect x="337" y="493" width="183" height="26" fill="#edf3f4"/><text x="430" y="511" text-anchor="middle" font-size="16" fill="#794398">Packet interrupt</text><circle cx="570" cy="506" r="7" fill="#f3ce8b" stroke="#77593e"/><text x="592" y="512" fill="#f8f6df" font-size="18" font-weight="bold">GDO0</text></g>
+<g id="pad-csn">
+<path d="M295 544H566" stroke="#176c84" stroke-width="3"/><circle cx="295" cy="544" r="5" fill="white" stroke="#176c84" stroke-width="3"/><text x="70" y="550" font-size="18" font-weight="600">D8  /  GPIO15</text>
+<path d="M539 539 L547 544 L539 549" fill="none" stroke="#176c84" stroke-width="3"/>
+<rect x="337" y="531" width="183" height="26" fill="#edf3f4"/><text x="430" y="549" text-anchor="middle" font-size="16" fill="#176c84">Chip select</text><circle cx="570" cy="544" r="7" fill="#f3ce8b" stroke="#77593e"/><text x="592" y="550" fill="#f8f6df" font-size="18" font-weight="bold">CSn</text></g>
+<circle cx="871" cy="381" r="7" fill="#f3ce8b" stroke="#77593e"/><text x="851" y="386" fill="white" font-size="16" text-anchor="end">GND</text>
+<circle cx="871" cy="420" r="7" fill="#f3ce8b" stroke="#77593e"/><text x="851" y="425" fill="white" font-size="16" text-anchor="end">ANT</text>
+<circle cx="871" cy="460" r="7" fill="#f3ce8b" stroke="#77593e"/><text x="851" y="465" fill="white" font-size="16" text-anchor="end">GND</text>
+<g id="spring-antenna"><path d="M878 420 h14" stroke="#ae6418" stroke-width="4"/>
+<ellipse cx="896" cy="420" rx="5" ry="15" transform="rotate(-12 896 420)" fill="none" stroke="#ae6418" stroke-width="3"/>
+<ellipse cx="904" cy="420" rx="5" ry="15" transform="rotate(-12 904 420)" fill="none" stroke="#ae6418" stroke-width="3"/>
+<ellipse cx="912" cy="420" rx="5" ry="15" transform="rotate(-12 912 420)" fill="none" stroke="#ae6418" stroke-width="3"/>
+<ellipse cx="920" cy="420" rx="5" ry="15" transform="rotate(-12 920 420)" fill="none" stroke="#ae6418" stroke-width="3"/>
+<ellipse cx="928" cy="420" rx="5" ry="15" transform="rotate(-12 928 420)" fill="none" stroke="#ae6418" stroke-width="3"/>
+<ellipse cx="936" cy="420" rx="5" ry="15" transform="rotate(-12 936 420)" fill="none" stroke="#ae6418" stroke-width="3"/>
+<ellipse cx="944" cy="420" rx="5" ry="15" transform="rotate(-12 944 420)" fill="none" stroke="#ae6418" stroke-width="3"/>
+<ellipse cx="952" cy="420" rx="5" ry="15" transform="rotate(-12 952 420)" fill="none" stroke="#ae6418" stroke-width="3"/>
+</g>
+<text x="48" y="620" font-size="17">Radio antenna connects to the centre ANT pad on the right. Supply the module from 3V3.</text>
+</g></svg>
