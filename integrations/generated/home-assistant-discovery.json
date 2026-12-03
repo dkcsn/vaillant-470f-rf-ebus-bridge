@@ -1,0 +1,94 @@
+[
+  {
+    "key": "reg_16_00_language_variant",
+    "topic_template": "homeassistant/sensor/vaillant470f_reg_16_00_language_variant/config",
+    "payload": {
+      "name": "LanguageVariant",
+      "unique_id": "vaillant_470f_reg_16_00_language_variant",
+      "object_id": "vaillant_470f_reg_16_00_language_variant",
+      "state_topic": "vaillant470f/__DEVICE_ID__/field/reg_16_00_language_variant/state",
+      "availability_topic": "vaillant470f/__DEVICE_ID__/status",
+      "payload_available": "online",
+      "payload_not_available": "offline",
+      "value_template": "{{ value_json.value }}",
+      "json_attributes_topic": "vaillant470f/__DEVICE_ID__/field/reg_16_00_language_variant/attributes",
+      "device": {
+        "identifiers": [
+          "vaillant470f___DEVICE_ID__"
+        ],
+        "name": "Vaillant calorMATIC 470f bridge",
+        "manufacturer": "Open hardware project",
+        "model": "ESP32-C3 RF/eBUS bridge"
+      }
+    }
+  },
+  {
+    "key": "reg_3f_00_hc_name1",
+    "topic_template": "homeassistant/sensor/vaillant470f_reg_3f_00_hc_name1/config",
+    "payload": {
+      "name": "HcName1",
+      "unique_id": "vaillant_470f_reg_3f_00_hc_name1",
+      "object_id": "vaillant_470f_reg_3f_00_hc_name1",
+      "state_topic": "vaillant470f/__DEVICE_ID__/field/reg_3f_00_hc_name1/state",
+      "availability_topic": "vaillant470f/__DEVICE_ID__/status",
+      "payload_available": "online",
+      "payload_not_available": "offline",
+      "value_template": "{{ value_json.value }}",
+      "json_attributes_topic": "vaillant470f/__DEVICE_ID__/field/reg_3f_00_hc_name1/attributes",
+      "device": {
+        "identifiers": [
+          "vaillant470f___DEVICE_ID__"
+        ],
+        "name": "Vaillant calorMATIC 470f bridge",
+        "manufacturer": "Open hardware project",
+        "model": "ESP32-C3 RF/eBUS bridge"
+      }
+    }
+  },
+  {
+    "key": "reg_3f_08_hc_name2",
+    "topic_template": "homeassistant/sensor/vaillant470f_reg_3f_08_hc_name2/config",
+    "payload": {
+      "name": "HcName2",
+      "unique_id": "vaillant_470f_reg_3f_08_hc_name2",
+      "object_id": "vaillant_470f_reg_3f_08_hc_name2",
+      "state_topic": "vaillant470f/__DEVICE_ID__/field/reg_3f_08_hc_name2/state",
+      "availability_topic": "vaillant470f/__DEVICE_ID__/status",
+      "payload_available": "online",
+      "payload_not_available": "offline",
+      "value_template": "{{ value_json.value }}",
+      "json_attributes_topic": "vaillant470f/__DEVICE_ID__/field/reg_3f_08_hc_name2/attributes",
+      "device": {
+        "identifiers": [
+          "vaillant470f___DEVICE_ID__"
+        ],
+        "name": "Vaillant calorMATIC 470f bridge",
+        "manufacturer": "Open hardware project",
+        "model": "ESP32-C3 RF/eBUS bridge"
+      }
+    }
+  },
+  {
+    "key": "reg_5a_00_lcd_contrast_value",
+    "topic_template": "homeassistant/sensor/vaillant470f_reg_5a_00_lcd_contrast_value/config",
+    "payload": {
+      "name": "LcdContrastValue",
+      "unique_id": "vaillant_470f_reg_5a_00_lcd_contrast_value",
+      "object_id": "vaillant_470f_reg_5a_00_lcd_contrast_value",
+      "state_topic": "vaillant470f/__DEVICE_ID__/field/reg_5a_00_lcd_contrast_value/state",
+      "availability_topic": "vaillant470f/__DEVICE_ID__/status",
+      "payload_available": "online",
+      "payload_not_available": "offline",
+      "value_template": "{{ value_json.value }}",
+      "json_attributes_topic": "vaillant470f/__DEVICE_ID__/field/reg_5a_00_lcd_contrast_value/attributes",
+      "device": {
+        "identifiers": [
+          "vaillant470f___DEVICE_ID__"
+        ],
+        "name": "Vaillant calorMATIC 470f bridge",
+        "manufacturer": "Open hardware project",
+        "model": "ESP32-C3 RF/eBUS bridge"
+      }
+    }
+  }
+]

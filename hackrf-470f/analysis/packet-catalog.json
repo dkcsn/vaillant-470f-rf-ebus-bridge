@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "privacy": {
+    "identity_bytes_redacted": true,
+    "raw_frames_containing_identity_excluded": true
+  },
+  "physical_layer": {
+    "center_frequency_hz": 868275000,
+    "modulation": "2-GFSK",
+    "nominal_symbol_rate_baud": 38400,
+    "sync_hex": "D391D391",
+    "whitening": "CC1101 PN9 x^9+x^5+1, initial state 0x1ff",
+    "crc": "CRC-16 poly 0x8005 init 0xffff, MSB-first, covers length byte and payload"
+  },
+  "summary": {
+    "crc_valid_packet_count": 485,
+    "crc_invalid_packet_count": 0,
+    "capture_count": 13,
+    "unique_frame_count": 62,
+    "family_count": 14,
+    "manufacturer_bytes": [
+      "0xB5"
+    ],
+    "peer_manufacturer_bytes": [
+      "0xB5"
+    ],
+    "identity_value_count": 1,
+    "identity_consistent_across_all_packets": true,
+    "destination_address_counts": {
+      "0x15": 468,
+      "0x08": 8,
+      "0x26": 9
+    },
+    "decoder_kind_counts": {
+      "transport_keepalive": 130,
+      "temp1_candidate": 8,
+      "register_value": 22,
+      "outside_temperature": 27,
+      "register_read": 287,
+      "boiler_status00_request": 8,
+      "b504_group_request": 3
+    },
+    "observed_register_address_count": 31
+  },
+  "interpretation": {
+    "manufacturer_0xB5": "Documented Vaillant eBUS manufacturer identifier; likely reused in the RF envelope.",
+    "address_0x15": "Strongly matches the known eBUS slave address of the calorMATIC 470 family (scan.15 / 15.f47).",
+    "address_0x08": "Strongly matches the common Vaillant boiler BAI eBUS address (scan.08 / 08.bai). The earlier outdoor-sensor hypothesis is rejected.",
+    "address_0x26": "A valid eBUS slave address (master address plus five). It is observed only during the menu sweep here; the participant is not yet identified."
+  },
+  "families": [
+    {
+      "family_id": "address_15__09_29_03_29",
+      "destination_address": "0x15",
+      "body_signature": "09 29 03 29",
+      "decoder_kinds": [
+        "register_read"
+      ],
+      "packet_count": 280,
+      "unique_frame_count": 23,
+      "capture_count": 7,
+      "captures": [
+        "battery-resync-20261130-135900_868275000Hz_2000000sps.cs8",
+        "kontrol-20261130-083852_868275000Hz_2000000sps.cs8",
+        "menu-sweep-20261130-183104_868275000Hz_2000000sps.cs8",
+        "opstart-20261130-0836_868275000Hz_2000000sps.cs8",
+        "udetemp-20261130-085714_868275000Hz_2000000sps.cs8",
+        "udetemp-gentagelse-20261130-131510_868275000Hz_2000000sps.cs8",
+        "udetemp-midgain-20261130-132322_868275000Hz_2000000sps.cs8"
+      ],
+      "payload_lengths": [
+        13
+      ],
+      "body_pattern": "09 29 03 29 ?? ??",
+      "ebus_direct_pattern": "15 B5 09 03 29 ?? ??",
+      "ebus_selector": "0x29",
+      "ebus_selector_repeated_in_all_packets": true,
+      "ebus_structure_valid_in_all_packets": true,
+      "variable_body_positions_zero_based": [
+        4,
+        5
+      ],
+      "median_interval_seconds": 0.506,
+      "value_min": null,
+      "value_max": null,
+      "bitrate_min": 38304.24,
+      "bitrate_max": 38592.96,
+      "offset_hz_min": -64285.9,
+      "offset_hz_max": 27469.6,
+      "redacted_sample_frame": "0D B5 ** ** ** ** 15 B5 09 29 03 29 6C 00 E3 F3"
+    },
+    {
+      "family_id": "address_15__16_08_01_08",
+      "destination_address": "0x15",
+      "body_signature": "16 08 01 08",
+      "decoder_kinds": [
+        "transport_keepalive"
+      ],
+      "packet_count": 66,
+      "unique_frame_count": 1,
+      "capture_count": 11,
+      "captures": [
+        "470f-20261130-082528_868275000Hz_2000000sps.cs8",
+        "baseline-highgain-20261130-135015_868275000Hz_2000000sps.cs8",
+        "battery-resync-20261130-135900_868275000Hz_2000000sps.cs8",
+        "clock-plus1-20261130-135414_868275000Hz_2000000sps.cs8",
+        "contrast-up-down-20261130-141151_868275000Hz_2000000sps.cs8",
+        "klokke-20261130-133352_868275000Hz_2000000sps.cs8",
+        "kontrol-20261130-083852_868275000Hz_2000000sps.cs8",
+        "menu-sweep-20261130-183104_868275000Hz_2000000sps.cs8",
+        "opstart-20261130-0836_868275000Hz_2000000sps.cs8",
+        "udetemp-20261130-085714_868275000Hz_2000000sps.cs8",
+        "udetemp-gentagelse-20261130-131510_868275000Hz_2000000sps.cs8"
+      ],
+      "payload_lengths": [
+        11
+      ],
+      "body_pattern": "16 08 01 08",
+      "ebus_direct_pattern": "15 B5 16 01 08",
+      "ebus_selector": "0x08",
+      "ebus_selector_repeated_in_all_packets": true,
+      "ebus_structure_valid_in_all_packets": true,
+      "variable_body_positions_zero_based": [],
+      "median_interval_seconds": 10.912,
+      "value_min": null,
+      "value_max": null,
+      "bitrate_min": 38496.24,
+      "bitrate_max": 38592.96,
+      "offset_hz_min": -59417.1,
+      "offset_hz_max": 21632.3,
+      "redacted_sample_frame": "0B B5 ** ** ** ** 15 B5 16 08 01 08 FF FD"
+    },
+    {
+      "family_id": "address_15__16_0C_01_0C",
+      "destination_address": "0x15",
+      "body_signature": "16 0C 01 0C",
+      "decoder_kinds": [
+        "transport_keepalive"
+      ],
+      "packet_count": 64,
+      "unique_frame_count": 1,
+      "capture_count": 10,
+      "captures": [
+        "470f-20261130-082528_868275000Hz_2000000sps.cs8",
+        "baseline-highgain-20261130-135015_868275000Hz_2000000sps.cs8",
+        "battery-resync-20261130-135900_868275000Hz_2000000sps.cs8",
+        "clock-plus1-20261130-135414_868275000Hz_2000000sps.cs8",
+        "contrast-up-down-20261130-141151_868275000Hz_2000000sps.cs8",
+        "klokke-20261130-133352_868275000Hz_2000000sps.cs8",
+        "kontrol-20261130-083852_868275000Hz_2000000sps.cs8",
+        "menu-sweep-20261130-183104_868275000Hz_2000000sps.cs8",
+        "udetemp-20261130-085714_868275000Hz_2000000sps.cs8",
+        "udetemp-gentagelse-20261130-131510_868275000Hz_2000000sps.cs8"
+      ],
+      "payload_lengths": [
+        11
+      ],
+      "body_pattern": "16 0C 01 0C",
+      "ebus_direct_pattern": "15 B5 16 01 0C",
+      "ebus_selector": "0x0C",
+      "ebus_selector_repeated_in_all_packets": true,
+      "ebus_structure_valid_in_all_packets": true,
+      "variable_body_positions_zero_based": [],
+      "median_interval_seconds": 9.626,
+      "value_min": null,
+      "value_max": null,
+      "bitrate_min": 38304.24,
+      "bitrate_max": 38592.96,
+      "offset_hz_min": -51241.6,
+      "offset_hz_max": 22732.7,
+      "redacted_sample_frame": "0B B5 ** ** ** ** 15 B5 16 0C 01 0C FF B5"
+    },
+    {
+      "family_id": "address_15__16_05_04_05",
+      "destination_address": "0x15",
+      "body_signature": "16 05 04 05",
+      "decoder_kinds": [
+        "outside_temperature"
+      ],
+      "packet_count": 27,
+      "unique_frame_count": 14,
+      "capture_count": 9,
+      "captures": [
+        "470f-20261130-082528_868275000Hz_2000000sps.cs8",
+        "baseline-highgain-20261130-135015_868275000Hz_2000000sps.cs8",
+        "battery-resync-20261130-135900_868275000Hz_2000000sps.cs8",
+        "clock-plus1-20261130-135414_868275000Hz_2000000sps.cs8",
+        "contrast-up-down-20261130-141151_868275000Hz_2000000sps.cs8",
+        "kontrol-20261130-083852_868275000Hz_2000000sps.cs8",
+        "menu-sweep-20261130-183104_868275000Hz_2000000sps.cs8",
+        "udetemp-20261130-085714_868275000Hz_2000000sps.cs8",
+        "udetemp-gentagelse-20261130-131510_868275000Hz_2000000sps.cs8"
+      ],
+      "payload_lengths": [
+        14
+      ],
+      "body_pattern": "16 05 04 05 ?? 01 00",
+      "ebus_direct_pattern": "15 B5 16 04 05 ?? 01 00",
+      "ebus_selector": "0x05",
+      "ebus_selector_repeated_in_all_packets": true,
+      "ebus_structure_valid_in_all_packets": true,
+      "variable_body_positions_zero_based": [
+        4
+      ],
+      "median_interval_seconds": 21.832,
+      "value_min": 3.32,
+      "value_max": 3.59,
+      "bitrate_min": 38496.24,
+      "bitrate_max": 38592.96,
+      "offset_hz_min": -38271.3,
+      "offset_hz_max": 25847.1,
+      "redacted_sample_frame": "0E B5 ** ** ** ** 15 B5 16 05 04 05 67 01 00 3B 65"
+    },
+    {
+      "family_id": "address_15__09_0E_04_0E",
+      "destination_address": "0x15",
+      "body_signature": "09 0E 04 0E",
+      "decoder_kinds": [
+        "register_value"
+      ],
+      "packet_count": 18,
+      "unique_frame_count": 5,
+      "capture_count": 7,
+      "captures": [
+        "470f-20261130-082528_868275000Hz_2000000sps.cs8",
+        "battery-resync-20261130-135900_868275000Hz_2000000sps.cs8",
+        "contrast-9-10-9-20261130-141722_868275000Hz_2000000sps.cs8",
+        "kontrol-20261130-083852_868275000Hz_2000000sps.cs8",
+        "opstart-20261130-0836_868275000Hz_2000000sps.cs8",
+        "udetemp-20261130-085714_868275000Hz_2000000sps.cs8",
+        "udetemp-gentagelse-20261130-131510_868275000Hz_2000000sps.cs8"
+      ],
+      "payload_lengths": [
+        14
+      ],
+      "body_pattern": "09 0E 04 0E ?? 00 ??",
+      "ebus_direct_pattern": "15 B5 09 04 0E ?? 00 ??",
+      "ebus_selector": "0x0E",
+      "ebus_selector_repeated_in_all_packets": true,
+      "ebus_structure_valid_in_all_packets": true,
+      "variable_body_positions_zero_based": [
+        4,
+        6
+      ],
+      "median_interval_seconds": 0.708,
+      "value_min": null,
+      "value_max": null,
+      "bitrate_min": 38496.24,
+      "bitrate_max": 38592.96,
+      "offset_hz_min": 11937.8,
+      "offset_hz_max": 18354.1,
+      "redacted_sample_frame": "0E B5 ** ** ** ** 15 B5 09 0E 04 0E 16 00 04 71 50"
+    },
+    {
+      "family_id": "address_08__11_00_01_00",
+      "destination_address": "0x08",
+      "body_signature": "11 00 01 00",
+      "decoder_kinds": [
+        "boiler_status00_request"
+      ],
+      "packet_count": 8,
+      "unique_frame_count": 1,
+      "capture_count": 2,
+      "captures": [
+        "menu-sweep-20261130-183104_868275000Hz_2000000sps.cs8",
+        "udetemp-20261130-085714_868275000Hz_2000000sps.cs8"
+      ],
+      "payload_lengths": [
+        11
+      ],
+      "body_pattern": "11 00 01 00",
+      "ebus_direct_pattern": "08 B5 11 01 00",
+      "ebus_selector": "0x00",
+      "ebus_selector_repeated_in_all_packets": true,
+      "ebus_structure_valid_in_all_packets": true,
+      "variable_body_positions_zero_based": [],
+      "median_interval_seconds": 0.278,
+      "value_min": null,
+      "value_max": null,
+      "bitrate_min": 38592.96,
+      "bitrate_max": 38592.96,
+      "offset_hz_min": -28917.9,
+      "offset_hz_max": 20193.2,
+      "redacted_sample_frame": "0B B5 ** ** ** ** 08 B5 11 00 01 00 CB 70"
+    },
+    {
+      "family_id": "address_15__16_09_04_09",
+      "destination_address": "0x15",
+      "body_signature": "16 09 04 09",
+      "decoder_kinds": [
+        "temp1_candidate"
+      ],
+      "packet_count": 8,
+      "unique_frame_count": 4,
+      "capture_count": 3,
+      "captures": [
+        "470f-20261130-082528_868275000Hz_2000000sps.cs8",
+        "baseline-highgain-20261130-135015_868275000Hz_2000000sps.cs8",
+        "udetemp-20261130-085714_868275000Hz_2000000sps.cs8"
+      ],
+      "payload_lengths": [
+        14
+      ],
+      "body_pattern": "16 09 04 09 ?? 00 00",
+      "ebus_direct_pattern": "15 B5 16 04 09 ?? 00 00",
+      "ebus_selector": "0x09",
+      "ebus_selector_repeated_in_all_packets": true,
+      "ebus_structure_valid_in_all_packets": true,
+      "variable_body_positions_zero_based": [
+        4
+      ],
+      "median_interval_seconds": 0.562,
+      "value_min": 5,
+      "value_max": 22,
+      "bitrate_min": 38592.96,
+      "bitrate_max": 38592.96,
+      "offset_hz_min": 10671.8,
+      "offset_hz_max": 15826.3,
+      "redacted_sample_frame": "0E B5 ** ** ** ** 15 B5 16 09 04 09 2A 00 00 E8 8D"
+    },
+    {
+      "family_id": "address_26__09_29_03_29",
+      "destination_address": "0x26",
+      "body_signature": "09 29 03 29",
+      "decoder_kinds": [
+        "register_read"
+      ],
+      "packet_count": 4,
+      "unique_frame_count": 4,
+      "capture_count": 1,
+      "captures": [
+        "menu-sweep-20261130-183104_868275000Hz_2000000sps.cs8"
+      ],
+      "payload_lengths": [
+        13
+      ],
+      "body_pattern": "09 29 03 29 ?? 00",
+      "ebus_direct_pattern": "26 B5 09 03 29 ?? 00",
+      "ebus_selector": "0x29",
+      "ebus_selector_repeated_in_all_packets": true,
+      "ebus_structure_valid_in_all_packets": true,
+      "variable_body_positions_zero_based": [
+        4
+      ],
+      "median_interval_seconds": 0.372,
+      "value_min": null,
+      "value_max": null,
+      "bitrate_min": 38592.96,
+      "bitrate_max": 38592.96,
+      "offset_hz_min": 15693.2,
+      "offset_hz_max": 19149,
+      "redacted_sample_frame": "0D B5 ** ** ** ** 26 B5 09 29 03 29 11 00 5D 56"
+    },
+    {
+      "family_id": "address_15__09_0E_0E_0E",
+      "destination_address": "0x15",
+      "body_signature": "09 0E 0E 0E",
+      "decoder_kinds": [
+        "register_value"
+      ],
+      "packet_count": 2,
+      "unique_frame_count": 2,
+      "capture_count": 1,
+      "captures": [
+        "470f-20261130-082528_868275000Hz_2000000sps.cs8"
+      ],
+      "payload_lengths": [
+        24
+      ],
+      "body_pattern": "09 0E 0E 0E 3F ?? 4B 52 45 44 53 20 ?? 20 20 20 00",
+      "ebus_direct_pattern": "15 B5 09 0E 0E 3F ?? 4B 52 45 44 53 20 ?? 20 20 20 00",
+      "ebus_selector": "0x0E",
+      "ebus_selector_repeated_in_all_packets": true,
+      "ebus_structure_valid_in_all_packets": true,
+      "variable_body_positions_zero_based": [
+        5,
+        12
+      ],
+      "median_interval_seconds": 0.234,
+      "value_min": null,
+      "value_max": null,
+      "bitrate_min": 38496.24,
+      "bitrate_max": 38496.24,
+      "offset_hz_min": 12279.1,
+      "offset_hz_max": 13749.3,
+      "redacted_sample_frame": "18 B5 ** ** ** ** 15 B5 09 0E 0E 0E 3F 00 4B 52 45 44 53 20 31 20 20 20 00 05 74"
+    },
+    {
+      "family_id": "address_15__09_0E_10_0E",
+      "destination_address": "0x15",
+      "body_signature": "09 0E 10 0E",
+      "decoder_kinds": [
+        "register_value"
+      ],
+      "packet_count": 2,
+      "unique_frame_count": 2,
+      "capture_count": 1,
+      "captures": [
+        "470f-20261130-082528_868275000Hz_2000000sps.cs8"
+      ],
+      "payload_lengths": [
+        26
+      ],
+      "body_pattern": "09 0E 10 0E ?? 00 20 20 20 20 20 20 20 20 20 20 20 20 00",
+      "ebus_direct_pattern": "15 B5 09 10 0E ?? 00 20 20 20 20 20 20 20 20 20 20 20 20 00",
+      "ebus_selector": "0x0E",
+      "ebus_selector_repeated_in_all_packets": true,
+      "ebus_structure_valid_in_all_packets": true,
+      "variable_body_positions_zero_based": [
+        4
+      ],
+      "median_interval_seconds": 0.238,
+      "value_min": null,
+      "value_max": null,
+      "bitrate_min": 38496.24,
+      "bitrate_max": 38496.24,
+      "offset_hz_min": 10970.9,
+      "offset_hz_max": 11080.3,
+      "redacted_sample_frame": "1A B5 ** ** ** ** 15 B5 09 0E 10 0E 54 00 20 20 20 20 20 20 20 20 20 20 20 20 00 61 12"
+    },
+    {
+      "family_id": "address_26__04_02_01_02",
+      "destination_address": "0x26",
+      "body_signature": "04 02 01 02",
+      "decoder_kinds": [
+        "b504_group_request"
+      ],
+      "packet_count": 2,
+      "unique_frame_count": 1,
+      "capture_count": 1,
+      "captures": [
+        "menu-sweep-20261130-183104_868275000Hz_2000000sps.cs8"
+      ],
+      "payload_lengths": [
+        11
+      ],
+      "body_pattern": "04 02 01 02",
+      "ebus_direct_pattern": "26 B5 04 01 02",
+      "ebus_selector": "0x02",
+      "ebus_selector_repeated_in_all_packets": true,
+      "ebus_structure_valid_in_all_packets": true,
+      "variable_body_positions_zero_based": [],
+      "median_interval_seconds": 60.252,
+      "value_min": 2,
+      "value_max": 2,
+      "bitrate_min": 38592.96,
+      "bitrate_max": 38592.96,
+      "offset_hz_min": 16141.7,
+      "offset_hz_max": 16199.5,
+      "redacted_sample_frame": "0B B5 ** ** ** ** 26 B5 04 02 01 02 9F 7F"
+    },
+    {
+      "family_id": "address_26__13_04_03_04",
+      "destination_address": "0x26",
+      "body_signature": "13 04 03 04",
+      "decoder_kinds": [
+        "register_read"
+      ],
+      "packet_count": 2,
+      "unique_frame_count": 2,
+      "capture_count": 1,
+      "captures": [
+        "menu-sweep-20261130-183104_868275000Hz_2000000sps.cs8"
+      ],
+      "payload_lengths": [
+        13
+      ],
+      "body_pattern": "13 04 03 04 ?? 00",
+      "ebus_direct_pattern": "26 B5 13 03 04 ?? 00",
+      "ebus_selector": "0x04",
+      "ebus_selector_repeated_in_all_packets": true,
+      "ebus_structure_valid_in_all_packets": true,
+      "variable_body_positions_zero_based": [
+        4
+      ],
+      "median_interval_seconds": 0.348,
+      "value_min": null,
+      "value_max": null,
+      "bitrate_min": 38592.96,
+      "bitrate_max": 38592.96,
+      "offset_hz_min": 15348.9,
+      "offset_hz_max": 17189.5,
+      "redacted_sample_frame": "0D B5 ** ** ** ** 26 B5 13 04 03 04 27 00 56 72"
+    },
+    {
+      "family_id": "address_15__13_04_03_04",
+      "destination_address": "0x15",
+      "body_signature": "13 04 03 04",
+      "decoder_kinds": [
+        "register_read"
+      ],
+      "packet_count": 1,
+      "unique_frame_count": 1,
+      "capture_count": 1,
+      "captures": [
+        "contrast-9-10-9-20261130-141722_868275000Hz_2000000sps.cs8"
+      ],
+      "payload_lengths": [
+        13
+      ],
+      "body_pattern": "13 04 03 04 58 00",
+      "ebus_direct_pattern": "15 B5 13 03 04 58 00",
+      "ebus_selector": "0x04",
+      "ebus_selector_repeated_in_all_packets": true,
+      "ebus_structure_valid_in_all_packets": true,
+      "variable_body_positions_zero_based": [],
+      "median_interval_seconds": null,
+      "value_min": null,
+      "value_max": null,
+      "bitrate_min": 38592.96,
+      "bitrate_max": 38592.96,
+      "offset_hz_min": 17038.6,
+      "offset_hz_max": 17038.6,
+      "redacted_sample_frame": "0D B5 ** ** ** ** 15 B5 13 04 03 04 58 00 64 D4"
+    },
+    {
+      "family_id": "address_26__04_03_01_03",
+      "destination_address": "0x26",
+      "body_signature": "04 03 01 03",
+      "decoder_kinds": [
+        "b504_group_request"
+      ],
+      "packet_count": 1,
+      "unique_frame_count": 1,
+      "capture_count": 1,
+      "captures": [
+        "menu-sweep-20261130-183104_868275000Hz_2000000sps.cs8"
+      ],
+      "payload_lengths": [
+        11
+      ],
+      "body_pattern": "04 03 01 03",
+      "ebus_direct_pattern": "26 B5 04 01 03",
+      "ebus_selector": "0x03",
+      "ebus_selector_repeated_in_all_packets": true,
+      "ebus_structure_valid_in_all_packets": true,
+      "variable_body_positions_zero_based": [],
+      "median_interval_seconds": null,
+      "value_min": 3,
+      "value_max": 3,
+      "bitrate_min": 38592.96,
+      "bitrate_max": 38592.96,
+      "offset_hz_min": 13702.4,
+      "offset_hz_max": 13702.4,
+      "redacted_sample_frame": "0B B5 ** ** ** ** 26 B5 04 03 01 03 9F 6D"
+    }
+  ]
+}

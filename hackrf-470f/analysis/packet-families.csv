@@ -1,0 +1,15 @@
+family_id,destination_address,body_signature,decoder_kinds,packet_count,unique_frame_count,capture_count,payload_lengths,body_pattern,ebus_direct_pattern,ebus_selector,ebus_selector_repeated_in_all_packets,ebus_structure_valid_in_all_packets,variable_body_positions_zero_based,median_interval_seconds,value_min,value_max
+address_15__09_29_03_29,0x15,09 29 03 29,register_read,280,23,7,13,09 29 03 29 ?? ??,15 B5 09 03 29 ?? ??,0x29,true,true,4|5,0.506,,
+address_15__16_08_01_08,0x15,16 08 01 08,transport_keepalive,66,1,11,11,16 08 01 08,15 B5 16 01 08,0x08,true,true,,10.912,,
+address_15__16_0C_01_0C,0x15,16 0C 01 0C,transport_keepalive,64,1,10,11,16 0C 01 0C,15 B5 16 01 0C,0x0C,true,true,,9.626,,
+address_15__16_05_04_05,0x15,16 05 04 05,outside_temperature,27,14,9,14,16 05 04 05 ?? 01 00,15 B5 16 04 05 ?? 01 00,0x05,true,true,4,21.832,3.32,3.59
+address_15__09_0E_04_0E,0x15,09 0E 04 0E,register_value,18,5,7,14,09 0E 04 0E ?? 00 ??,15 B5 09 04 0E ?? 00 ??,0x0E,true,true,4|6,0.708,,
+address_08__11_00_01_00,0x08,11 00 01 00,boiler_status00_request,8,1,2,11,11 00 01 00,08 B5 11 01 00,0x00,true,true,,0.278,,
+address_15__16_09_04_09,0x15,16 09 04 09,temp1_candidate,8,4,3,14,16 09 04 09 ?? 00 00,15 B5 16 04 09 ?? 00 00,0x09,true,true,4,0.562,5,22
+address_26__09_29_03_29,0x26,09 29 03 29,register_read,4,4,1,13,09 29 03 29 ?? 00,26 B5 09 03 29 ?? 00,0x29,true,true,4,0.372,,
+address_15__09_0E_0E_0E,0x15,09 0E 0E 0E,register_value,2,2,1,24,09 0E 0E 0E 3F ?? 4B 52 45 44 53 20 ?? 20 20 20 00,15 B5 09 0E 0E 3F ?? 4B 52 45 44 53 20 ?? 20 20 20 00,0x0E,true,true,5|12,0.234,,
+address_15__09_0E_10_0E,0x15,09 0E 10 0E,register_value,2,2,1,26,09 0E 10 0E ?? 00 20 20 20 20 20 20 20 20 20 20 20 20 00,15 B5 09 10 0E ?? 00 20 20 20 20 20 20 20 20 20 20 20 20 00,0x0E,true,true,4,0.238,,
+address_26__04_02_01_02,0x26,04 02 01 02,b504_group_request,2,1,1,11,04 02 01 02,26 B5 04 01 02,0x02,true,true,,60.252,2,2
+address_26__13_04_03_04,0x26,13 04 03 04,register_read,2,2,1,13,13 04 03 04 ?? 00,26 B5 13 03 04 ?? 00,0x04,true,true,4,0.348,,
+address_15__13_04_03_04,0x15,13 04 03 04,register_read,1,1,1,13,13 04 03 04 58 00,15 B5 13 03 04 58 00,0x04,true,true,,,,
+address_26__04_03_01_03,0x26,04 03 01 03,b504_group_request,1,1,1,11,04 03 01 03,26 B5 04 01 03,0x03,true,true,,,3,3

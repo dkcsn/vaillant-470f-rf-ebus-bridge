@@ -1,0 +1,5 @@
+#define WIFI_SSID "local-ssid"
+#define WIFI_PASSWORD "local-password"
+#error "Select two free GPIOs from the specific board schematic, then remove this line"
+#define RX_GPIO -1
+#define UNUSED_TX_GPIO -1

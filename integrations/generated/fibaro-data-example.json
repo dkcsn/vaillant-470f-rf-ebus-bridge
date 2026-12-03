@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "endpoint": "/data.json",
+  "read_only": true,
+  "fields": {
+    "reg_16_00_language_variant": {
+      "value": null,
+      "unit": null,
+      "quality": "stale",
+      "updated_at": null
+    },
+    "reg_3f_00_hc_name1": {
+      "value": null,
+      "unit": null,
+      "quality": "stale",
+      "updated_at": null
+    },
+    "reg_3f_08_hc_name2": {
+      "value": null,
+      "unit": null,
+      "quality": "stale",
+      "updated_at": null
+    },
+    "reg_5a_00_lcd_contrast_value": {
+      "value": null,
+      "unit": null,
+      "quality": "stale",
+      "updated_at": null
+    }
+  }
+}

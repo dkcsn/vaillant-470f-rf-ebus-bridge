@@ -1,0 +1,5 @@
+# Attribution and licenses
+
+- CalorBridge firmware and its onboarding architecture adapt [dkcsn/multical21-reader-firmware](https://github.com/dkcsn/multical21-reader-firmware). The CalorBridge firmware source declares GPL-3.0-or-later. The upstream GPL version 3 text is included in [LICENSE](LICENSE).
+- Vaillant register definitions and descriptions in the register map and generated integrations derive from [john30/ebusd-configuration](https://github.com/john30/ebusd-configuration/tree/master/src/vaillant), distributed under its [GPL version 3 license](https://github.com/john30/ebusd-configuration/blob/master/LICENSE). The field comparison records the source blob identifiers.
+- The eBUS schematic, iBOM and Gerber archive are from [xyzroe/eBus-TTL-adapter, revision 876c11d](https://github.com/xyzroe/eBus-TTL-adapter/tree/876c11d5d76e745481a38607c202d68f85f22fdc). The production archive and BOM/CPL files are adapted from that design. These hardware materials retain [CC BY-NC-SA 4.0](ebus/reference/LICENSE.md).

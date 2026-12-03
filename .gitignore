@@ -1,0 +1,17 @@
+.local-publication-originals/
+.pio/
+__pycache__/
+*.pyc
+.DS_Store
+*.cs8
+*.cu8
+*.iq
+*.ndjson
+*.log
+*.password
+.env
+.env.*
+ebus/rxbridge/settings.h
+hackrf-470f/maalinger/*
+!hackrf-470f/maalinger/timed_sweep.py
+hackrf-470f/decode_cc1101
