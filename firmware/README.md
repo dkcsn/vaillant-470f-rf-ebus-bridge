@@ -111,6 +111,15 @@ The most recent 24 passive packets are available locally at
 `GET /api/v1/rf-packets`. This endpoint is diagnostic and may contain local RF
 identifiers, so captures must be sanitized before publication.
 
+## Third-party HTTP integration
+
+`GET /api/v1/integration` exposes the same non-sensitive field states used for
+MQTT in a stable JSON envelope. Its `revision` advances only after the
+receiver accepts a decoded RF field update. Poll it once without arguments,
+then repeat with `?since=<revision>`; unchanged state returns `204 No Content`.
+The response has `Cache-Control: no-store`, so browser and proxy caches cannot
+hide a new RF update.
+
 Version 0.3.0 also exposes `GET /api/v1/b516`. It retains every observed
 `B5 16` selector and complete data payload, including unknown groups, together
 with occurrence counts and changed byte offsets. Unknown selectors are not

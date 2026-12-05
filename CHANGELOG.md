@@ -3,6 +3,15 @@
 All notable firmware changes are documented here. Versions follow Semantic
 Versioning while the project remains experimental.
 
+## 0.5.22 - Revision-aware HTTP integration
+
+`GET /api/v1/integration` is a stable, read-only third-party snapshot. It
+contains the same non-sensitive field contract used by MQTT plus a monotonic
+revision. Repeating it with `?since=<revision>` returns `204 No Content` until
+the receiver accepts another decoded RF field update. This is intentionally
+poll-friendly rather than a persistent server-sent-events connection, keeping
+the ESP8266 available for RF FIFO service.
+
 ## 0.5.21 - Webserver heap headroom
 
 Packet-history retention is now 32 packets, 16 packet families and 12 B5 16

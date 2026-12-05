@@ -32,7 +32,7 @@ calorbridge::PacketSignal packetSignal;
 calorbridge::ExperimentalTxState experimentalTx;
 #if defined(CALORBRIDGE_ACTIVE_READS)
 constexpr bool kActiveReadBuild = true;
-constexpr char kFirmwareVersion[] = "0.5.21";
+constexpr char kFirmwareVersion[] = "0.5.22";
 #if defined(CALORBRIDGE_TX_BENCH)
 constexpr char kFirmwareMode[] = "active_read5_bench";
 #else
@@ -51,7 +51,7 @@ constexpr int8_t kCcTxPowerDbm = 0;
 #endif
 #else
 constexpr bool kActiveReadBuild = false;
-constexpr char kFirmwareVersion[] = "0.4.10";
+constexpr char kFirmwareVersion[] = "0.4.11";
 constexpr char kFirmwareMode[] = "read_only";
 // RX-only builds retain the original zero PA setting as a defence in depth.
 constexpr uint8_t kCcPaTable = 0x00;
@@ -203,6 +203,10 @@ struct ObservedStates {
 } states;
 uint32_t registerMentions[calorbridge::kFieldDefinitionCount] = {};
 bool pendingStatePublish[calorbridge::kFieldDefinitionCount] = {};
+// Monotonic revision for HTTP integrations. It advances only when a decoded
+// RF field update is accepted, matching the point at which MQTT is queued.
+uint32_t stateRevision = 0;
+uint32_t lastStateUpdateMillis = 0;
 uint8_t observedIdentities[kMaxIdentities][4] = {};
 uint32_t observedCounts[kMaxIdentities] = {};
 uint8_t observedIdentityCount = 0;
@@ -959,6 +963,13 @@ void publishState(size_t index) {
   pendingStatePublish[index] = true;
 }
 
+void markStateUpdate() {
+  ++stateRevision;
+  // Keep zero reserved as the pre-observation value for polling clients.
+  if (!stateRevision) ++stateRevision;
+  lastStateUpdateMillis = millis();
+}
+
 void serviceStatePublishing() {
   if (packetQueueCount || digitalRead(kGdo0) == HIGH) return;
   for (size_t i = 0; i < calorbridge::kFieldDefinitionCount; ++i) {
@@ -975,6 +986,7 @@ void setNumericState(int index, double value, const uint8_t* raw, uint8_t rawLen
   FieldState& state = *entry;
   state.available = true; state.isBoolean = false; state.number = value; state.text = "";
   state.rawHex = hexBytes(raw, rawLength); state.quality = quality; state.updatedMillis = millis();
+  markStateUpdate();
   publishState(static_cast<size_t>(index));
 }
 
@@ -984,6 +996,7 @@ void setBooleanState(int index, bool value, const uint8_t* raw, uint8_t rawLengt
   FieldState& state = *entry;
   state.available = true; state.isBoolean = true; state.booleanValue = value; state.text = "";
   state.rawHex = hexBytes(raw, rawLength); state.quality = quality; state.updatedMillis = millis();
+  markStateUpdate();
   publishState(static_cast<size_t>(index));
 }
 
@@ -999,6 +1012,7 @@ void setTextState(int index, const uint8_t* raw, uint8_t rawLength, const char* 
   state.available = true; state.isBoolean = false; state.text = text;
   state.rawHex = source ? hexBytes(source, sourceLength) : hexBytes(raw, rawLength);
   state.quality = quality; state.updatedMillis = millis();
+  markStateUpdate();
   publishState(static_cast<size_t>(index));
 }
 
@@ -1753,9 +1767,15 @@ void handleB513Probe() {
 }
 #endif
 
-void sendStateJson(bool fibaroOnly) {
+void sendStateJson(bool fibaroOnly, bool integrationSnapshot = false) {
   if (!server.chunkedResponseModeStart(200,"application/json")) { server.send(505); return; }
-  String out = "{\"schema_version\":1,\"firmware_version\":\"" + String(kFirmwareVersion) + "\",\"mode\":\"" + String(kFirmwareMode) + "\",\"fields\":{";
+  String out = "{\"schema_version\":1,\"firmware_version\":\"" + String(kFirmwareVersion) + "\",\"mode\":\"" + String(kFirmwareMode) + "\"";
+  if (integrationSnapshot) {
+    out += ",\"revision\":" + String(stateRevision);
+    out += ",\"last_update_age_s\":";
+    out += lastStateUpdateMillis ? String((millis() - lastStateUpdateMillis) / 1000) : "null";
+  }
+  out += ",\"fields\":{";
   bool first = true;
   for (size_t i = 0; i < calorbridge::kFieldDefinitionCount; ++i) {
     const auto& field = calorbridge::kFieldDefinitions[i];
@@ -1767,6 +1787,21 @@ void sendStateJson(bool fibaroOnly) {
     if(out.length()>900) {server.sendContent(out); out=""; serviceRadio();}
   }
   out += "}}"; server.sendContent(out); server.chunkedResponseFinalize();
+}
+
+// A browser, Home Assistant helper, Fibaro or any other local client first
+// reads the complete snapshot. It then repeats the request with ?since=N.
+// Returning 204 when no RF-derived field update has arrived avoids delivering
+// stale snapshots and needs no persistent socket on the constrained ESP8266.
+void sendIntegrationJson() {
+  server.sendHeader("Cache-Control", "no-store");
+  if (server.hasArg("since") && server.arg("since") == String(stateRevision)) {
+    server.sendHeader("X-CalorBridge-Revision", String(stateRevision));
+    server.send(204, "application/json", "");
+    return;
+  }
+  server.sendHeader("X-CalorBridge-Revision", String(stateRevision));
+  sendStateJson(false, true);
 }
 
 void sendFieldsJson() {
@@ -1980,6 +2015,7 @@ void beginWeb() {
 #endif
   server.on("/wifiscan.json", handleWifiScanJson);
   server.on("/api/v1/state", [](){ sendStateJson(false); });
+  server.on("/api/v1/integration", HTTP_GET, sendIntegrationJson);
   server.on("/api/v1/fields", sendFieldsJson); server.on("/data.json", [](){ sendStateJson(true); });
   server.on("/api/v1/rf-count", HTTP_GET, [](){ server.send(200, "text/plain", String(packetSignal.count)); });
   server.on("/diagnostics.json", sendDiagnostics);

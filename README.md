@@ -71,6 +71,7 @@ The four bytes consist of the three-byte prefix observed on the link and the dis
 
 ```text
 GET /api/v1/state
+GET /api/v1/integration
 GET /api/v1/fields
 GET /data.json
 GET /diagnostics.json
@@ -81,6 +82,12 @@ GET /api/v1/b516
 
 The embedded receiver publishes availability and retained state messages for eligible fields. There are no command
 topics in the read-only phase.
+
+`/api/v1/integration` is the recommended third-party endpoint. It is a
+non-sensitive JSON snapshot with a monotonic `revision`. A client first reads
+the snapshot, then polls with `?since=<revision>`; the bridge returns `204 No
+Content` until it accepts a new decoded RF field update. This is the HTTP
+equivalent of waiting for an MQTT state publication.
 
 ## Safety boundary
 
