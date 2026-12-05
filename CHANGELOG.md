@@ -3,6 +3,134 @@
 All notable firmware changes are documented here. Versions follow Semantic
 Versioning while the project remains experimental.
 
+## 0.5.21 - Webserver heap headroom
+
+Packet-history retention is now 32 packets, 16 packet families and 12 B5 16
+groups. These diagnostic-only caps recover several kilobytes of ESP8266 RAM
+for the local webserver. RF decoding, field state, MQTT and active request
+behavior are unchanged.
+
+## 0.5.20 - Low-heap web response streaming
+
+Dashboard, Values and Setup now stream HTML in small chunks rather than
+assembling complete pages in one ESP8266 heap allocation. Diagnostics also
+report free heap, largest contiguous block and fragmentation, making future
+memory pressure directly observable.
+
+## 0.5.19 - One-time active-control unlock
+
+**Get values** no longer presents an active-read password field. A user can
+instead unlock active requests once in Setup; the browser receives a random
+HttpOnly, same-site session cookie that expires after 30 minutes. The fixed
+request allowlist and password requirement for creating a session remain.
+
+## 0.5.18 - Responsive local pages
+
+The Values page now renders received fields first and loads the large pending
+field list only on request. Its refresh interval is reduced to a light
+15-second packet check. Setup no longer starts a Wi-Fi scan automatically;
+scan is performed only when the user presses **Scan Wi-Fi**.
+
+## 0.5.17 - In-page startup value request
+
+The **Received since boot** card now contains a password-protected **Get
+values** action. It runs only the fixed set of 22 compact configuration reads
+and two transport announcements captured from a 470f startup, then refreshes
+the decoded field view. It accepts neither arbitrary register addresses nor
+setting writes.
+
+## 0.5.16 - Accurate active-profile power diagnostic
+
+Diagnostics now report the power corresponding to the configured CC1101 PA
+table. The short-range bench profile’s `0xC5` table is reported as `+10 dBm`;
+the ordinary bounded active profile remains `0 dBm`.
+
+## 0.5.15 - Boiler-side configuration reply decoding
+
+The bounded active development profile now decodes the leading scalar in
+captured boiler-side `B5 13/04` response blocks. Values appear in the same
+field contract and web interface as `observed_b513_reply`. The trailing seven
+bytes are deliberately preserved as packet history only: their grouping has
+not yet been independently mapped. This release also ensures that a returned
+curve or unsigned integer is never labelled as a confirmed mapping solely
+because it was received in a reply.
+
+## 0.5.14 - Full observed startup configuration reads
+
+The active development profile extends the single `B5 13/04` read to the fixed
+set of compact configuration requests observed during a 470f startup. It
+remains password-gated, uses no arbitrary register or payload input, and sends
+only reads derived from that captured sequence.
+
+## 0.5.13 - Single observed compact request
+
+The active development build can send one password-protected copy of the
+captured `B5 13/04` controller-startup request for frost delay (`1A/00`). It
+uses a fixed observed envelope and target, accepts no arbitrary payload, and
+only records transport completion plus accepted RF packets during a 500 ms
+observation window. It does not send a setting write or a sweep.
+
+## 0.5.12 - Startup request visibility
+
+The controller's observed `B5 13/04` compact register requests now count as
+register mentions regardless of whether they target the RF receiver, boiler or
+an auxiliary module. The All values view can therefore distinguish a field the
+470f requested during startup from a field whose value was not radio-visible.
+No additional RF transmission is introduced.
+
+## 0.5.11 - Auditable identity filtering
+
+Identity filtering now makes its source-versus-destination decision explicitly
+at packet decode time and records accepted and rejected totals in
+`/diagnostics.json`. The strict four-byte source match and three-byte-link plus
+destination match preserve the selected-display boundary while making any
+future filter mismatch diagnosable without exposing the identity itself.
+
+## 0.5.10 - Display-originated setting updates
+
+Controller writes in the captured `B5 09/0E` format now decode independently
+of their destination endpoint. This covers the calorMATIC 470f's display-to-
+heat-generator (`0x26`) setting updates, which were previously retained in
+packet history but omitted from the field state API, MQTT contract and web UI.
+The controlled 22.0 °C ↔ 22.5 °C comparison confirmed `30/00` as Circuit 1
+night-temperature (`temp1`, 0.5 °C steps).
+
+## 0.5.9 - Longer, privacy-preserving RF trace
+
+The local packet-history ring now retains 64 CRC-valid frames instead of 24,
+which makes controlled display comparisons substantially less timing-sensitive.
+The local history API and Hardware page redact the known controller contact
+number envelope (`B5 09/0E`, register `54/00`) rather than exposing its text
+payload on the LAN.
+
+## 0.5.8 - Synthesizer-wide RX/TX frequency correction
+
+Frequency calibration now uses the CC1101's signed `FSCTRL0.FREQOFF` register,
+which adjusts the shared synthesizer rather than changing only the low byte of
+the base frequency word. This makes the correction explicitly RX-and-TX-wide,
+uses 1.586914 kHz steps with a 26 MHz crystal, and retains the unmodified base
+channel word. Stored 0.5.7 FREQ0-step values are migrated automatically while
+preserving their physical frequency correction.
+
+## 0.5.7 - Per-module RF frequency calibration
+
+The active build stores a CC1101 frequency offset locally in Setup rather than
+hard-coding a measured crystal correction into public firmware. The setting
+defaults to zero, applies to RX and TX, is bounded to ±120 synthesizer steps,
+and is included in `/diagnostics.json` together with the effective frequency
+register byte. A calibration change has its own save-and-reboot endpoint, so it
+cannot overwrite Wi-Fi, identity-filter, MQTT, or password settings.
+
+## 0.5.6 - Session-shaped RF read probe
+
+The bounded active read experiment now precedes its five fixed B509/29 reads
+with the two observed B516 transport announcements, emits three copies of each
+read at the recorded startup cadence, and follows the captured configuration
+order. It distinguishes completed RF transmission, observed RF replies,
+no-RF-reply observations and transport failures. The change corrects the prior
+assumption that lack of an RF reply proves failure; the display-side capture
+shows that many B509/29 requests do not have a radio-visible return frame.
+
 ## 0.4.10 - Automatic refresh
 
 Dashboard and All values check for new accepted packets every three seconds while visible and refresh at least once per minute while connected. The values list preserves its expanded state.

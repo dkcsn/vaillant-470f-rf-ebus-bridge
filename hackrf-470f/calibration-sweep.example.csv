@@ -1,0 +1,7 @@
+# Replace these illustrative values with HackRF reference-receiver measurements.
+# carrier_error_khz = measured carrier centre minus intended carrier centre.
+freqoff_steps,carrier_error_khz,note
+-20,-61.89,illustrative negative sweep point
+0,-30.15,measured before correction
+19,0.00,measured centred point
+40,33.33,illustrative positive sweep point

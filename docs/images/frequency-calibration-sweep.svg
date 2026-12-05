@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">CC1101 frequency calibration sweep</title>
+  <desc id="desc">A measured two-point calibration and proposed sweep. A signed FSCTRL0 FREQOFF correction is shared by the receive and transmit synthesizer.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#d9e2ec;stroke-width:1.5}.grid{stroke:#e7edf3;stroke-width:1}.axis{stroke:#52616b;stroke-width:1.4}.label{fill:#52616b;font:14px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.small{fill:#748494;font:12px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.title{fill:#14213d;font:700 25px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.subtitle{fill:#52616b;font:14px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.chip{fill:#eef4ff;stroke:#b9d0ff}.chiptext{fill:#2157a8;font:600 14px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.model{fill:none;stroke:#59a0a9;stroke-width:3;stroke-dasharray:8 7}.measured{fill:#1666d9;stroke:#fff;stroke-width:3}.candidate{fill:#fff;stroke:#e58b24;stroke-width:3}.zero{stroke:#e45e5e;stroke-width:1.7}.arrow{fill:none;stroke:#7492b9;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7492b9"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="760"/>
+  <text class="title" x="56" y="55">CC1101 frequency calibration</text>
+  <text class="subtitle" x="56" y="81">Use a reference receiver to find the FREQOFF value that centres the actual transmitted carrier.</text>
+  <rect class="panel" x="56" y="110" width="1088" height="116" rx="14"/>
+  <rect class="chip" x="86" y="145" width="175" height="44" rx="10"/><text class="chiptext" x="109" y="173">FSCTRL0.FREQOFF</text>
+  <path class="arrow" d="M262 167 H464"/>
+  <rect class="chip" x="465" y="145" width="212" height="44" rx="10"/><text class="chiptext" x="498" y="173">shared synthesizer</text>
+  <path class="arrow" d="M678 159 H790"/><path class="arrow" d="M678 177 H790"/>
+  <rect class="chip" x="792" y="132" width="136" height="35" rx="9"/><text class="chiptext" x="833" y="155">RX tune</text>
+  <rect class="chip" x="792" y="170" width="136" height="35" rx="9"/><text class="chiptext" x="833" y="193">TX tune</text>
+  <text class="small" x="961" y="157">1 step = 1.586914 kHz</text><text class="small" x="961" y="181">same correction in both paths</text>
+  <rect class="panel" x="56" y="252" width="1088" height="452" rx="14"/>
+  <text class="label" x="84" y="288">Measured carrier error relative to the intended channel (kHz)</text>
+  <!-- plot: x = 188..1080 for -30..45 steps; y = 330..626 for +45..-75 kHz -->
+  <line class="grid" x1="188" y1="330" x2="1080" y2="330"/><line class="grid" x1="188" y1="404" x2="1080" y2="404"/><line class="zero" x1="188" y1="478" x2="1080" y2="478"/><line class="grid" x1="188" y1="552" x2="1080" y2="552"/><line class="grid" x1="188" y1="626" x2="1080" y2="626"/>
+  <text class="small" x="142" y="334">+45</text><text class="small" x="137" y="408">+22.5</text><text class="small" x="151" y="482">0</text><text class="small" x="132" y="556">−22.5</text><text class="small" x="137" y="630">−45</text>
+  <line class="axis" x1="188" y1="330" x2="188" y2="626"/><line class="axis" x1="188" y1="626" x2="1080" y2="626"/>
+  <line class="grid" x1="188" y1="330" x2="188" y2="626"/><line class="grid" x1="426" y1="330" x2="426" y2="626"/><line class="grid" x1="664" y1="330" x2="664" y2="626"/><line class="grid" x1="902" y1="330" x2="902" y2="626"/><line class="grid" x1="1080" y1="330" x2="1080" y2="626"/>
+  <text class="small" x="171" y="652">−30</text><text class="small" x="413" y="652">−10</text><text class="small" x="657" y="652">+10</text><text class="small" x="895" y="652">+30</text><text class="small" x="1068" y="652">+45</text>
+  <text class="label" x="511" y="684">Signed FREQOFF setting (steps)</text>
+  <!-- Expected carrier error = -30.15 + 1.586914 × FREQOFF. -->
+  <path class="model" d="M427 626 L1080 342"/>
+  <circle class="measured" cx="545" cy="577" r="8"/><text class="small" x="558" y="595">Measured before correction: −30.15 kHz</text>
+  <circle class="measured" cx="771" cy="478" r="8"/><text class="small" x="785" y="467">Measured centred point</text>
+  <circle class="candidate" cx="426" cy="626" r="7"/><circle class="candidate" cx="783" cy="473" r="7"/><circle class="candidate" cx="902" cy="421" r="7"/>
+  <text class="small" x="746" y="614">orange = next sweep points to measure</text>
+  <line x1="746" y1="608" x2="734" y2="608" stroke="#e58b24" stroke-width="3"/>
+  <text class="small" x="84" y="688">Blue dots are reference-receiver observations. The dashed line is the expected 1.586914 kHz/step relationship; replace it with measured points if it differs.</text>
+</svg>

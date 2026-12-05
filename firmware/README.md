@@ -5,7 +5,12 @@ board with the same CC1101 wiring used by `multical21-reader-firmware`.
 
 ## Firmware versions
 
-The current version is **0.4.10**. It supports directed register replies, automatic display identity suggestions, local HTTP and authenticated OTA. Replace `PORT` in the USB example with the serial port from `pio device list`.
+The validated installed receive-only version is **0.4.10**. It supports directed register
+replies, automatic display identity suggestions, local HTTP and authenticated
+OTA. The separate **0.5.8 active-read build** is the permanent, bounded RF
+read mode. It cannot send arbitrary payloads: it exposes only the five reviewed
+read probes and requires a device-local active-read password. Replace `PORT` in
+the USB example with the serial port from `pio device list`.
 
 Earlier milestones
 
@@ -27,6 +32,23 @@ The running version is visible on the hardware page and in
 - No eBUS wiring is used by this build.
 - Wi-Fi credentials and the installation identity are stored only in the
   device EEPROM and are not present in the repository or binary defaults.
+
+The active-read build uses the same CC1101 module in half-duplex mode. Its local
+Setup page and serial console can start only `TX READ5`; no HTTP or serial input
+can supply a payload, register, target address or identity. The final hardware
+adds a `TX_ARM` jumper between D1/GPIO5 and GND. See the repository's [active
+protocol plan](../docs/ACTIVE_PROTOCOL_PLAN.md).
+
+### Per-module frequency calibration
+
+Different CC1101 modules can have a small crystal-frequency error. **RF
+frequency calibration** in the active build's Setup page stores a local signed
+`FSCTRL0.FREQOFF` offset for the installed module; the default remains zero.
+One step is approximately 1.587 kHz and the allowed range is -120 to +120.
+This changes the shared frequency synthesizer, therefore it tunes both RX and
+TX. Calibrate only against a measurement receiver and keep the value local to
+that hardware. The effective offset and register byte are available from
+`/diagnostics.json`.
 
 ## Wiring
 
@@ -108,6 +130,33 @@ Each receiver generates its own password and keeps it across reboots and sketch 
 pio run -d firmware
 pio run -d firmware -t upload --upload-port PORT
 ```
+
+### Controlled RF read experiment
+
+Build and upload only while physically present at the installation:
+
+```sh
+pio run -d firmware -e esp8266_d1_mini_active_read5 -t upload --upload-port PORT
+pio device monitor -p PORT -b 115200
+```
+
+In **Setup**, configure an active-read password, then enter it under **Run five
+controlled reads**. Alternatively, issue `TX READ5` at the serial prompt. The
+sequence first emits the two observed `B5 16` transport announcements (`08` and
+`0C`), then emits three copies of each fixed `B5 09/29` request at a conservative
+550 ms interval and returns the CC1101 to RX after every frame. It never accepts
+a register, identity or payload from the command line. The probes are room-
+temperature correction (`57/00`), LCD contrast (`5A/00`), heating-circuit names
+1 and 2 (`3F/00`, `3F/08`) and language variant (`16/00`).
+
+The spacing, repetition count and message order are derived from a recorded
+470f startup. An RF reply is recorded as `read5_reply`, but an absent RF reply
+is reported as `read5_no_rf_reply`, not a transport failure: archived controller
+transmissions show that a B509/29 operation can continue through the receiver's
+eBUS side without an RF response visible to this radio. `TX STATUS` separates
+completed RF transmissions, RF replies, no-RF-reply observations and transport
+failures. A successful RF transmission does not prove that a boiler-side eBUS
+operation completed.
 
 The firmware uses the generated field table from
 `integrations/generated/integration_fields.h`. Regenerate that table before a

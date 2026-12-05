@@ -4,6 +4,15 @@ Unofficial community project for passive monitoring of the Vaillant calorMATIC 4
 
 Firmware **0.4.10** runs on the ESP8266 D1 mini and CC1101. On a tested 470f startup the receiver decoded 13 register values live. The web interface shows the detected display identity and filter status. The ESP32-C3 carrier and the wired eBUS input are separate development targets.
 
+The installed CC1101 is a single half-duplex radio. The normal firmware is
+RX-only. The separately built `esp8266_d1_mini_active_read5` profile performs
+only a bounded, password-gated fixed read sequence during protocol research;
+it cannot accept arbitrary RF payloads. Final hardware adds a physical
+`TX_ARM` jumper. See the [active protocol plan](docs/ACTIVE_PROTOCOL_PLAN.md)
+and [per-module RF calibration notes](docs/RF_CALIBRATION.md).
+
+![Single-CC1101 experimental TX wiring](docs/images/d1-mini-cc1101-tx-arm.svg)
+
 ## Dashboard and setup
 
 ![CalorBridge 470f live receiver dashboard, with installation identifiers redacted](docs/images/dashboard.png)
@@ -20,6 +29,8 @@ pio run -d firmware
 ```
 
 Follow the [firmware guide](firmware/README.md) for wiring and local Wi-Fi setup. The [live test record](docs/LIVE_CC1101_VALIDATION.md) distinguishes verified values from candidate interpretations.
+The [RF calibration record](docs/RF_CALIBRATION.md) describes how individual
+CC1101 modules are measured without publishing site-specific offsets.
 
 ## Current hardware
 
@@ -37,6 +48,10 @@ passive inputs:
 - isolated or separately powered eBUS-TTL adapter with physical TX disconnect.
 
 ## Repository map
+
+- [VRC 700 cross-reference](docs/VRC700_CROSS_REFERENCE.md) — shared Vaillant
+  controller concepts, with strict protection against copying incompatible
+  VRC 700 wire addresses into the observed calorMATIC 470f RF protocol.
 
 - `firmware/`: ESP8266 receiver, onboarding, local UI, HTTP, and MQTT;
 - `hackrf-470f/`: reproducible HackRF capture and decoder tools;
@@ -69,7 +84,9 @@ topics in the read-only phase.
 
 ## Safety boundary
 
-- CC1101 firmware has no transmit API or `STX` command path.
+- The normal receiver firmware has no transmit API or `STX` command path.
+- The separately built active profile is limited to its reviewed fixed read
+  sequence and is intended for controlled protocol research only.
 - `PATABLE` is forced to zero during every radio initialization.
 - The radio watchdog reports and resets unexpected TX states.
 - The first eBUS test must use separate power and a physically disconnected TX.

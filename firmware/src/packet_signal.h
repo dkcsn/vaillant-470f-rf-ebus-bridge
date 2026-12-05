@@ -1,5 +1,5 @@
 #pragma once
-#include "display_identity.h"
+#include <stdint.h>
 
 namespace calorbridge {
 // Call with the RSSI status byte's decoded value from a CRC-valid Vaillant frame.
@@ -8,15 +8,12 @@ struct PacketSignal {
   uint32_t count = 0;
   uint8_t samples = 0;
 
-  bool accept(bool filtered, const uint8_t* selected, const uint8_t* src,
-              uint8_t dst, int16_t dbm) {
-    if (filtered && !identityMatches(selected, src, dst)) return false;
+  void record(int16_t dbm) {
     sum += dbm - readings[next];
     readings[next] = dbm;
     next = (next + 1) % window;
     if (samples < window) ++samples;
     ++count;
-    return true;
   }
 
   int averageDbm() const {
